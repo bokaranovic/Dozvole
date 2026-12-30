@@ -1244,6 +1244,132 @@ body.light header{box-shadow:0 6px 24px rgba(16,32,64,.08)}
 body.bezanim *,body.bezanim *::before,body.bezanim *::after,html.bezanim-pre *{animation:none !important;transition:none !important}
 @media print{ .card::before,.dzTalas{display:none !important} }
 </style>
+<!-- ==== ipp-mobilni-v1: raspored za telefon (do 760 px); na racunaru se nista ne mijenja ==== -->
+<style id="ipp-mobilni-v1">
+#mfBtn,#mdBtn{display:none}
+@media (max-width:760px){
+  /* dugmad i kartice u redu zadrzavaju svoju sirinu, a red se pomjera prstom */
+  body .hnav, body .filterrow, body .godbar, body #viewList .backbar, body #viewDoc .backbar{
+    display:flex;flex-wrap:nowrap !important;overflow-x:auto !important;overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;gap:7px !important;align-items:center;
+    padding-bottom:2px}
+  body .hnav::-webkit-scrollbar, body .filterrow::-webkit-scrollbar,
+  body .godbar::-webkit-scrollbar, body .backbar::-webkit-scrollbar{display:none}
+  body .hnav > *, body .filterrow > *, body .godbar > *, body .backbar > *{
+    flex:0 0 auto !important;white-space:nowrap !important;max-width:none !important}
+  body .hnav{width:100%;order:3}
+
+  /* zaglavlje: samo grb, naslov i dugmad */
+  body header{padding:8px 12px !important}
+  body header p{display:none}
+  body header h1{font-size:16.5px !important}
+  body .grb{width:32px !important;height:33px !important}
+  body .navbtn{min-height:36px;padding:7px 12px !important;font-size:13px !important}
+
+  /* pretraga */
+  body .searchbar{padding:9px 12px !important}
+  body .sbrow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+  body .sbrow .sinput{flex:1 1 150px;min-width:0;width:auto;order:1;padding:10px 13px}
+  body .sbrow #clrBtn{order:2;flex:0 0 42px;min-height:42px;padding:0}
+  body #mfBtn{order:3;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:42px;
+    padding:0 13px;border:1px solid var(--line);border-radius:12px;background:var(--chip);
+    color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+  body #mfBtn.ima{border-color:var(--accent);color:var(--accent)}
+  body #mfBtn .br{background:var(--accent2);color:#fff;border-radius:20px;font-size:11px;
+    min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 4px}
+  body.mfil #mfBtn{background:var(--accent2);border-color:var(--accent2);color:#fff}
+  body.doc-open #mfBtn{display:none}
+  body .vf{font-size:13px !important;padding:7px 13px !important;box-shadow:none !important}
+  body .flabel{flex:0 0 auto !important}
+
+  /* sporedni filteri i podesavanja: tek na dugme „Filteri“ */
+  body:not(.mfil) #gustBox, body:not(.mfil) #ofilter, body:not(.mfil) #dfilter,
+  body:not(.mfil) .tagbar, body:not(.mfil) .sopts > *:not(.stat){display:none !important}
+  body .sopts{gap:4px 16px !important;margin-top:7px !important}
+  body .sopts .stat{width:100%;order:-1;margin:0;font-size:12px}
+  body .sopts label{min-height:36px;display:inline-flex;align-items:center;gap:7px;font-size:13px}
+  body.mfil .searchbar{position:static !important}
+  body.mfil #gustBox{order:4;flex:1 1 100%;display:flex}
+  body.mfil #gustBox button{flex:1 1 0;min-height:36px}
+  body.mfil .fontbox{display:flex;width:100%;gap:7px;align-items:center;flex-wrap:nowrap !important}
+  body.mfil .fontbox > span:first-child{display:none}
+  body.mfil .fontbox select{flex:1 1 0;min-width:0;font-size:14px !important;padding:7px 8px}
+  body.mfil .fontbox .fsbtn{flex:0 0 auto;min-height:36px;white-space:nowrap}
+  body.mfil .tagbar{flex-wrap:wrap}
+  body .chips{flex-wrap:nowrap}
+  body .chips > *{flex:0 0 auto;white-space:nowrap}
+
+  /* lista i otvoren propis */
+  body .layout{padding-top:10px !important}
+  body #viewDoc:not(.hidden){animation-name:dzUlaz}   /* bez klizanja u stranu: siri stranicu */
+  body .godbar{margin-bottom:8px}
+  body .backbar{margin-bottom:10px}
+  body .backbar button{min-height:38px}
+
+  /* traka „Prikaz“ je pokrivala tekst: na telefonu se otvara na okruglo dugme */
+  body:not(.mdok) #ippDock{display:none !important}
+  body.mdok #ippDock{right:8px !important;bottom:78px !important;opacity:1 !important}
+  body #mdBtn{position:fixed;right:12px;bottom:16px;z-index:70;width:50px;height:50px;border-radius:50%;
+    display:none;align-items:center;justify-content:center;border:1px solid var(--line);
+    background:var(--accent2);color:#fff;font-size:22px;line-height:1;cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,.28)}
+  body.doc-open:not(.orig) #mdBtn{display:flex}
+}
+</style>
+<script id="ipp-mobilni-js">
+document.addEventListener('DOMContentLoaded', function(){
+  var red=document.querySelector('.sbrow'), q=document.getElementById('q');
+  if(!red||!q) return;
+  var b=document.createElement('button'); b.type='button'; b.id='mfBtn';
+  b.setAttribute('aria-expanded','false');
+  red.appendChild(b);
+  function broj(){
+    var n=0;
+    ['ofilter','dfilter'].forEach(function(id){
+      var e=document.getElementById(id); if(!e) return;
+      var svi=e.querySelectorAll('.vf'); if(svi.length && !svi[0].classList.contains('on')) n++;
+    });
+    var g=document.getElementById('glin'); if(g && g.value) n++;
+    ['optWhole','optNotes'].forEach(function(id){ var e=document.getElementById(id); if(e && e.checked) n++; });
+    return n;
+  }
+  function crtaj(){
+    var n=broj(), otv=document.body.classList.contains('mfil');
+    b.innerHTML=(otv?'Zatvori':'Filteri')+(n&&!otv?' <span class="br">'+n+'</span>':'');
+    b.classList.toggle('ima', n>0); b.setAttribute('aria-expanded', otv?'true':'false');
+  }
+  b.onclick=function(){
+    document.body.classList.toggle('mfil'); crtaj();
+    window.scrollTo(0,0);
+    if(typeof mjeriSticky==='function') setTimeout(mjeriSticky,60);
+  };
+  ['ofilter','dfilter'].forEach(function(id){
+    var e=document.getElementById(id); if(e) new MutationObserver(crtaj).observe(e,{childList:true}); });
+  document.addEventListener('change', crtaj);
+  var d=document.createElement('button'); d.type='button'; d.id='mdBtn'; d.textContent='\u2630';
+  d.title='Alati za otvoren propis'; d.setAttribute('aria-label', d.title);
+  d.onclick=function(e){ e.stopPropagation(); var o=document.body.classList.toggle('mdok'); d.textContent=o?'\u2715':'\u2630';
+    var k=document.getElementById('ippDock'); if(k) k.classList.toggle('open', o); };
+  document.body.appendChild(d);
+  function zatvori(){
+    document.body.classList.remove('mdok'); d.textContent='\u2630';
+    var k=document.getElementById('ippDock'); if(k) k.classList.remove('open');
+  }
+  document.addEventListener('click', function(e){
+    if(!e.isTrusted || !document.body.classList.contains('mdok') || d.contains(e.target)) return;   /* !isTrusted: klik koji alat sam proslijedi */
+    var k=document.getElementById('ippDock');
+    if(k && k.contains(e.target)){            /* izabran alat: prvo se izvrsi, pa se meni zatvori */
+      if(!e.target.closest('input')) setTimeout(zatvori, 0);
+      return;
+    }
+    e.preventDefault(); e.stopPropagation(); zatvori();   /* dodir pored menija ga samo zatvara */
+  }, true);  var dugi=q.placeholder, mq=matchMedia('(max-width:760px)');
+  function pl(){ q.placeholder = mq.matches ? 'Traži riječ, član…' : dugi; }
+  pl(); if(mq.addEventListener) mq.addEventListener('change', pl);
+  crtaj();
+});
+</script>
+<!-- ==== /ipp-mobilni-v1 ==== -->
 <style id="ipp-mobile-fix">
 /* ===== IPP — zajednički sloj: mobilni prikaz + dugme Odjava u zaglavlju =====
    Dodano automatski. PC izgled ostaje netaknut (sve je unutar @media). ===== */
@@ -5344,7 +5470,7 @@ function _izmDugme(v){
 </script>
 <script id="ipp-brzina-javno-v1">
 /* baza u dijelovima — samo na javnom sajtu (pripremi_sajt.py) */
-var BRZ_V='b2bf6dd6f5', BRZ_CEKA=true, BRZ_DIJELOVI=[], BRZ_RED=[], BRZ_GOTOVO=0, BRZ_RADI=false, BRZ_TMR=null, BRZ_POKUSAJ={};
+var BRZ_V='6c98383feb', BRZ_CEKA=true, BRZ_DIJELOVI=[], BRZ_RED=[], BRZ_GOTOVO=0, BRZ_RADI=false, BRZ_TMR=null, BRZ_POKUSAJ={};
 /* na telefonu (ili uz štednju podataka) tekstovi se ne skidaju sami — tek kad korisnik nešto traži ili otvori propis */
 var BRZ_TELEFON=!!((window.matchMedia && matchMedia('(max-width: 900px)').matches) || (navigator.connection && navigator.connection.saveData));
 var BRZ_SVE=!BRZ_TELEFON;
